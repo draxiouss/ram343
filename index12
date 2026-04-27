@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>رمعه | Ram3ah</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--blue:#1A6FD4;--blue-dark:#0D4FA0;--blue-light:#4A9FE8;--blue-pale:#EBF4FF;--gray:#F0F4F8;--gray2:#D1DDE8;--text:#0D2D4E;--muted:#5A7A96;--easy:#27AE60;--medium:#E67E22;--hard:#C0392B;}
+body{font-family:'Cairo',sans-serif;background:var(--blue-pale);color:var(--text);height:100vh;width:100vw;overflow:hidden;}
+.screen{display:none;width:100vw;height:100vh;}
+.screen.active{display:flex;flex-direction:column;}
+
+/* LOGIN */
+#screen-landing{background:linear-gradient(135deg,var(--blue-dark),var(--blue),var(--blue-light));align-items:center;justify-content:center;gap:2rem;}
+.logo-en{font-family:'Tajawal',sans-serif;font-size:6rem;font-weight:900;color:white;line-height:1;text-align:center;text-shadow:0 4px 20px rgba(0,0,0,0.3);}
+.logo-ar{font-size:1.5rem;color:rgba(255,255,255,0.7);font-weight:600;text-align:center;letter-spacing:4px;}
+.login-box{background:white;border-radius:24px;padding:2.5rem;width:380px;box-shadow:0 20px 60px rgba(0,0,0,0.2);}
+.login-box h2{font-size:1.3rem;font-weight:700;margin-bottom:1.5rem;text-align:center;}
+.field{margin-bottom:1rem;}
+.field label{display:block;font-size:0.8rem;color:var(--muted);font-weight:600;margin-bottom:0.4rem;}
+.field input{width:100%;background:var(--gray);border:2px solid var(--gray2);border-radius:10px;padding:0.75rem 1rem;font-family:'Cairo',sans-serif;font-size:0.95rem;color:var(--text);outline:none;direction:rtl;transition:border-color 0.2s;}
+.field input:focus{border-color:var(--blue);}
+.btn-main{width:100%;background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:white;border:none;border-radius:12px;padding:0.9rem;font-family:'Cairo',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;margin-top:0.5rem;transition:all 0.2s;box-shadow:0 4px 15px rgba(26,111,212,0.4);}
+.btn-main:hover{transform:translateY(-2px);}
+.switch-lnk{text-align:center;margin-top:1rem;font-size:0.85rem;color:var(--muted);}
+.switch-lnk span{color:var(--blue);cursor:pointer;font-weight:700;}
+.err-msg{color:var(--hard);font-size:0.8rem;margin-top:0.4rem;display:none;}
+
+/* SETUP */
+#screen-setup{background:linear-gradient(135deg,var(--blue-dark),var(--blue));align-items:center;justify-content:center;gap:1.5rem;padding:2rem;}
+.setup-title{font-family:'Tajawal',sans-serif;font-size:2.5rem;font-weight:900;color:white;}
+.setup-sub{color:rgba(255,255,255,0.7);}
+.setup-card{background:white;border-radius:20px;padding:2rem;width:100%;max-width:820px;box-shadow:0 10px 40px rgba(0,0,0,0.2);}
+.setup-teams{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;}
+.team-inp{display:flex;flex-direction:column;gap:0.4rem;}
+.team-inp label{font-size:0.8rem;font-weight:700;color:var(--muted);}
+.team-inp input{background:var(--gray);border:2px solid var(--gray2);border-radius:10px;padding:0.7rem 1rem;font-family:'Cairo',sans-serif;font-size:1rem;color:var(--text);outline:none;direction:rtl;}
+.team-inp input:focus{border-color:var(--blue);}
+.cats-lbl{font-size:0.85rem;font-weight:700;color:var(--text);margin-bottom:0.8rem;}
+.cats-pills{display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:1.5rem;min-height:50px;}
+.cat-pill{background:var(--gray);border:2px solid var(--gray2);border-radius:50px;padding:0.5rem 1.2rem;font-family:'Cairo',sans-serif;font-size:0.9rem;color:var(--muted);cursor:pointer;transition:all 0.2s;font-weight:600;user-select:none;}
+.cat-pill:hover{border-color:var(--blue);color:var(--blue);}
+.cat-pill.selected{background:var(--blue);border-color:var(--blue);color:white;}
+.setup-err{color:var(--hard);font-size:0.85rem;text-align:center;margin-bottom:0.5rem;display:none;}
+
+/* GAME */
+#screen-game{background:var(--gray);}
+.topbar{background:linear-gradient(135deg,var(--blue-dark),var(--blue));padding:0 1.5rem;height:68px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;box-shadow:0 2px 15px rgba(0,0,0,0.2);}
+.topbar-logo{font-family:'Tajawal',sans-serif;font-size:1.8rem;font-weight:900;color:white;}
+.scores-row{display:flex;align-items:center;gap:1rem;}
+.score-pill{background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.3);border-radius:50px;padding:0.4rem 1.2rem;display:flex;align-items:center;gap:0.8rem;}
+.score-pill .sn{font-size:0.85rem;color:rgba(255,255,255,0.9);font-weight:600;}
+.score-pill .sp{font-family:'Tajawal',sans-serif;font-size:1.5rem;font-weight:900;color:white;min-width:40px;text-align:center;}
+.vs-txt{color:rgba(255,255,255,0.4);font-weight:900;}
+.topbar-btn{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:8px;padding:0.4rem 0.9rem;color:white;font-family:'Cairo',sans-serif;font-size:0.8rem;cursor:pointer;}
+.topbar-btn:hover{background:rgba(255,255,255,0.25);}
+.board-area{flex:1;padding:0.8rem 1.2rem;display:flex;flex-direction:column;overflow:hidden;}
+.board-table{flex:1;display:flex;flex-direction:column;gap:0.4rem;overflow:hidden;}
+.board-hdr{display:grid;gap:0.4rem;}
+.board-cat-cell{background:var(--blue);border-radius:10px;padding:0.5rem;text-align:center;color:white;font-weight:900;font-size:0.9rem;display:flex;align-items:center;justify-content:center;min-height:46px;box-shadow:0 3px 10px rgba(26,111,212,0.3);}
+.board-rows{display:flex;flex-direction:column;gap:0.4rem;flex:1;}
+.board-row{display:grid;gap:0.4rem;flex:1;}
+.board-cell{background:white;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.15rem;cursor:pointer;transition:all 0.15s;box-shadow:0 2px 6px rgba(0,0,0,0.07);border:3px solid transparent;}
+.board-cell:hover:not(.used){transform:translateY(-3px);box-shadow:0 6px 18px rgba(26,111,212,0.25);border-color:var(--blue);}
+.board-cell.used{background:var(--gray2);cursor:not-allowed;opacity:0.35;box-shadow:none;}
+.cell-pts{font-family:'Tajawal',sans-serif;font-size:1.5rem;font-weight:900;line-height:1;}
+.cell-pts.easy{color:var(--easy);}.cell-pts.medium{color:var(--medium);}.cell-pts.hard{color:var(--hard);}
+.cell-lbl{font-size:0.6rem;font-weight:700;opacity:0.65;}
+.cell-lbl.easy{color:var(--easy);}.cell-lbl.medium{color:var(--medium);}.cell-lbl.hard{color:var(--hard);}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(8,20,45,0.8);backdrop-filter:blur(8px);z-index:500;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:white;border-radius:24px;width:88vw;max-width:760px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.35);animation:popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes popIn{from{opacity:0;transform:scale(0.88)}to{opacity:1;transform:scale(1)}}
+.modal-head{background:linear-gradient(135deg,var(--blue-dark),var(--blue));padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center;}
+.m-cat{background:rgba(255,255,255,0.2);color:white;border-radius:50px;padding:0.3rem 1rem;font-size:0.85rem;font-weight:700;}
+.m-pts{font-family:'Tajawal',sans-serif;font-size:1.2rem;font-weight:900;color:white;background:rgba(255,255,255,0.2);border-radius:50px;padding:0.3rem 1rem;}
+.modal-body{padding:2rem 2.5rem;}
+.tb-banner{background:linear-gradient(135deg,#7C3AED,#5B21B6);color:white;border-radius:12px;padding:0.7rem 1.5rem;text-align:center;font-weight:900;margin-bottom:1rem;display:none;font-size:1rem;}
+.q-text{font-size:1.5rem;font-weight:700;text-align:center;line-height:1.5;color:var(--text);background:var(--gray);border-radius:16px;padding:1.8rem;margin-bottom:1.5rem;border:3px dashed var(--blue);}
+.ans-box{display:none;background:#EAFAF1;border:3px solid var(--easy);border-radius:14px;padding:1.2rem;text-align:center;margin-bottom:1.5rem;animation:fadeUp 0.4s ease;}
+.ans-box.show{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.ans-lbl{font-size:0.7rem;font-weight:700;color:var(--easy);letter-spacing:2px;margin-bottom:0.4rem;}
+.ans-txt{font-size:1.5rem;font-weight:900;color:var(--easy);}
+.modal-actions{display:flex;flex-direction:column;gap:0.8rem;}
+.btn-reveal{background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:white;border:none;border-radius:12px;padding:1rem;font-family:'Cairo',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;width:100%;transition:all 0.2s;}
+.btn-reveal:hover{transform:translateY(-2px);}
+.who-sec{display:none;}
+.who-sec.show{display:block;animation:fadeUp 0.3s ease;}
+.who-lbl{font-size:0.9rem;font-weight:700;text-align:center;margin-bottom:0.8rem;}
+.who-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.8rem;}
+.btn-who{border:none;border-radius:50px;padding:1rem;font-family:'Cairo',sans-serif;font-size:1rem;font-weight:900;cursor:pointer;transition:all 0.2s;}
+.btn-who.ta{background:var(--blue);color:white;box-shadow:0 4px 15px rgba(26,111,212,0.4);}
+.btn-who.tb{background:var(--blue-dark);color:white;box-shadow:0 4px 15px rgba(13,79,160,0.4);}
+.btn-who.none{background:var(--gray2);color:var(--muted);}
+.btn-who:hover{transform:translateY(-3px);}
+
+/* RESULT */
+#screen-result{background:linear-gradient(135deg,var(--blue-dark),var(--blue));align-items:center;justify-content:center;}
+.result-box{background:white;border-radius:28px;padding:3rem;text-align:center;width:480px;box-shadow:0 20px 60px rgba(0,0,0,0.3);}
+.res-trophy{font-size:5rem;margin-bottom:0.5rem;animation:bounce 1s ease infinite alternate;}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+.res-lbl{font-size:1rem;color:var(--muted);}
+.res-winner{font-family:'Tajawal',sans-serif;font-size:2.8rem;font-weight:900;color:var(--blue);margin-bottom:2rem;}
+.res-scores{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem;}
+.res-card{background:var(--gray);border-radius:16px;padding:1.2rem;border:3px solid transparent;}
+.res-card.winner{border-color:var(--blue);background:var(--blue-pale);}
+.res-card .rn{font-size:0.85rem;color:var(--muted);margin-bottom:0.3rem;}
+.res-card .rp{font-family:'Tajawal',sans-serif;font-size:2.2rem;font-weight:900;color:var(--blue);}
+.btn-newgame{background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:white;border:none;border-radius:14px;padding:1rem 2.5rem;font-family:'Cairo',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 4px 20px rgba(26,111,212,0.4);transition:all 0.2s;}
+.btn-newgame:hover{transform:translateY(-2px);}
+
+/* DARK MODE */
+.dark-toggle{position:fixed;bottom:1rem;left:1rem;z-index:999;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:50px;padding:0.4rem 0.9rem;color:white;font-family:'Cairo',sans-serif;font-size:0.8rem;cursor:pointer;}
+[data-dark="true"] #screen-game{background:#0A1628;}
+[data-dark="true"] .board-area{background:#0A1628;}
+[data-dark="true"] .board-cell:not(.used){background:#162236;}
+
+/* LOADER */
+.loader-wrap{display:flex;align-items:center;gap:0.7rem;color:var(--muted);padding:1rem;}
+.spinner{width:32px;height:32px;border:3px solid var(--gray2);border-top-color:var(--blue);border-radius:50%;animation:spin 0.8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--text);color:white;padding:0.7rem 1.5rem;border-radius:50px;font-size:0.9rem;font-weight:600;z-index:9999;transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1);white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<button class="dark-toggle" onclick="toggleDark()" id="dark-btn">🌙 ليلي</button>
+
+<!-- LOGIN -->
+<div class="screen active" id="screen-landing">
+  <div><div class="logo-en">Ram3ah</div><div class="logo-ar">رمعه</div></div>
+  <div class="login-box">
+    <div id="login-form">
+      <h2>أهلاً بك 👋</h2>
+      <div class="field"><label>اسم المستخدم</label><input type="text" id="login-user" placeholder="أدخل اسم المستخدم"></div>
+      <div class="field"><label>كلمة المرور</label><input type="password" id="login-pass" placeholder="أدخل كلمة المرور"></div>
+      <div class="err-msg" id="login-err">اسم المستخدم أو كلمة المرور غلط</div>
+      <button class="btn-main" onclick="login()">دخول</button>
+      <div class="switch-lnk">ما عندك حساب؟ <span onclick="showReg()">سجّل الآن</span></div>
+    </div>
+    <div id="reg-form" style="display:none">
+      <h2>حساب جديد ✨</h2>
+      <div class="field"><label>اسم المستخدم</label><input type="text" id="reg-user" placeholder="اختار اسم مستخدم"></div>
+      <div class="field"><label>كلمة المرور</label><input type="password" id="reg-pass" placeholder="اختار كلمة مرور"></div>
+      <div class="err-msg" id="reg-err">حدث خطأ</div>
+      <button class="btn-main" onclick="register()">إنشاء حساب</button>
+      <div class="switch-lnk">عندك حساب؟ <span onclick="showLogin()">ادخل</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SETUP -->
+<div class="screen" id="screen-setup">
+  <div class="setup-title">رمعه 🎯</div>
+  <div class="setup-sub">أدخلوا أسماء الفريقين واختاروا الكاتيقوريز</div>
+  <div class="setup-card">
+    <div class="setup-teams">
+      <div class="team-inp"><label>🔵 الفريق الأول</label><input type="text" id="team-a" value="الفريق الأول"></div>
+      <div class="team-inp"><label>🔴 الفريق الثاني</label><input type="text" id="team-b" value="الفريق الثاني"></div>
+    </div>
+    <div class="cats-lbl">اختاروا الكاتيقوريز (من 3 إلى 6):</div>
+    <div class="cats-pills" id="cats-grid"><div class="loader-wrap"><div class="spinner"></div><span>جاري التحميل...</span></div></div>
+    <div class="setup-err" id="setup-err">اختاروا على الأقل 3 كاتيقوريز</div>
+    <button class="btn-main" onclick="startGame()">ابدأ اللعبة 🚀</button>
+  </div>
+</div>
+
+<!-- GAME -->
+<div class="screen" id="screen-game">
+  <div class="topbar">
+    <div class="topbar-logo">Ram3ah | رمعه</div>
+    <div class="scores-row">
+      <div class="score-pill"><div class="sn" id="sc-a-name">الفريق الأول</div><div class="sp" id="sc-a-pts">0</div></div>
+      <div class="vs-txt">VS</div>
+      <div class="score-pill"><div class="sn" id="sc-b-name">الفريق الثاني</div><div class="sp" id="sc-b-pts">0</div></div>
+    </div>
+    <button class="topbar-btn" onclick="endGame()">⏹ إنهاء اللعبة</button>
+  </div>
+  <div class="board-area">
+    <div class="board-table">
+      <div class="board-hdr" id="board-header"></div>
+      <div class="board-rows" id="board-rows"></div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="result-box">
+    <div class="res-trophy">🏆</div>
+    <div class="res-lbl">الفائز</div>
+    <div class="res-winner" id="winner-name"></div>
+    <div class="res-scores">
+      <div class="res-card" id="fc-a"><div class="rn" id="fc-a-name"></div><div class="rp" id="fc-a-pts"></div></div>
+      <div class="res-card" id="fc-b"><div class="rn" id="fc-b-name"></div><div class="rp" id="fc-b-pts"></div></div>
+    </div>
+    <button class="btn-newgame" onclick="newGame()">لعبة جديدة 🎮</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="m-cat" id="modal-cat"></div>
+      <div class="m-pts" id="modal-pts"></div>
+    </div>
+    <div class="modal-body">
+      <div class="tb-banner" id="tb-banner">🔥 تايبريكر — 1000 نقطة يحسمون اللعبة!</div>
+      <div class="q-text" id="modal-q"></div>
+      <div class="ans-box" id="ans-box">
+        <div class="ans-lbl">الإجابة الصحيحة</div>
+        <div class="ans-txt" id="ans-txt"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-reveal" id="btn-reveal" onclick="revealAnswer()">👁 اكشف الإجابة</button>
+        <div class="who-sec" id="who-sec">
+          <div class="who-lbl">أي فريق جاوب صح؟</div>
+          <div class="who-btns">
+            <button class="btn-who ta" id="btn-ta" onclick="assignPoints('a')"></button>
+            <button class="btn-who none" onclick="assignPoints(null)">ولا أحد</button>
+            <button class="btn-who tb" id="btn-tb" onclick="assignPoints('b')"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SUPA_URL='https://eselyvawhrgdfiztqwja.supabase.co';
+const SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVzZWx5dmF3aHJnZGZpenRxd2phIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcxODMyOTMsImV4cCI6MjA5Mjc1OTI5M30.9J443CsgL_OBesevz5EmulQmMpFjNcm8ck_mUPIEpOE';
+const POINTS={easy:200,medium:400,hard:600,tiebreaker:1000};
+const DIFF_AR={easy:'سهل',medium:'متوسط',hard:'صعب'};
+let game={},allQuestions=[],selectedCats=[],currentQ=null,isDark=false;
+
+function toggleDark(){
+  isDark=!isDark;
+  document.documentElement.setAttribute('data-dark',isDark);
+  document.getElementById('dark-btn').textContent=isDark?'☀️ نهاري':'🌙 ليلي';
+}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function showReg(){document.getElementById('login-form').style.display='none';document.getElementById('reg-form').style.display='block';}
+function showLogin(){document.getElementById('login-form').style.display='block';document.getElementById('reg-form').style.display='none';}
+
+function login(){
+  const u=document.getElementById('login-user').value.trim();
+  const p=document.getElementById('login-pass').value.trim();
+  const err=document.getElementById('login-err');
+  err.style.display='none';
+  if(!u||!p){err.style.display='block';err.textContent='أدخل اسم المستخدم وكلمة المرور';return;}
+  const users=JSON.parse(localStorage.getItem('ram3ah-users')||'{}');
+  if(users[u]&&users[u]===p)goToSetup();
+  else err.style.display='block';
+}
+
+function register(){
+  const u=document.getElementById('reg-user').value.trim();
+  const p=document.getElementById('reg-pass').value.trim();
+  const err=document.getElementById('reg-err');
+  err.style.display='none';
+  if(!u||!p){err.style.display='block';err.textContent='أدخل جميع الحقول';return;}
+  const users=JSON.parse(localStorage.getItem('ram3ah-users')||'{}');
+  if(users[u]){err.style.display='block';err.textContent='اسم المستخدم موجود';return;}
+  users[u]=p;localStorage.setItem('ram3ah-users',JSON.stringify(users));
+  showToast('تم إنشاء الحساب');showLogin();
+}
+
+async function goToSetup(){showScreen('screen-setup');await loadCategories();}
+
+async function loadCategories(){
+  const grid=document.getElementById('cats-grid');
+  grid.innerHTML='<div class="loader-wrap"><div class="spinner"></div><span>جاري التحميل...</span></div>';
+  try{
+    const res=await fetch(SUPA_URL+'/rest/v1/questions?select=*',{headers:{'apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY}});
+    const text=await res.text();
+    if(!res.ok){grid.innerHTML='<p style="color:red">خطأ '+res.status+'</p>';return;}
+    allQuestions=JSON.parse(text);
+    if(!Array.isArray(allQuestions)||!allQuestions.length){grid.innerHTML='<p style="color:red">الجدول فارغ</p>';return;}
+    const cats=[...new Set(allQuestions.filter(q=>q.difficulty!=='tiebreaker').map(q=>q.category))];
+    selectedCats=[];
+    grid.innerHTML=cats.map(c=>'<div class="cat-pill" onclick="toggleCat(this,\''+c+'\')">'+c+'</div>').join('');
+  }catch(e){grid.innerHTML='<p style="color:red">خطأ: '+e.message+'</p>';}
+}
+
+function toggleCat(el,cat){
+  if(el.classList.contains('selected')){el.classList.remove('selected');selectedCats=selectedCats.filter(c=>c!==cat);}
+  else{if(selectedCats.length>=6){showToast('الحد الأقصى 6');return;}el.classList.add('selected');selectedCats.push(cat);}
+}
+
+function startGame(){
+  if(selectedCats.length<3){document.getElementById('setup-err').style.display='block';return;}
+  document.getElementById('setup-err').style.display='none';
+  game={teamA:{name:document.getElementById('team-a').value||'الفريق الأول',score:0},teamB:{name:document.getElementById('team-b').value||'الفريق الثاني',score:0},cats:[...selectedCats],used:{},isTiebreaker:false};
+  showScreen('screen-game');buildBoard();
+}
+
+function buildBoard(){
+  document.getElementById('sc-a-name').textContent=game.teamA.name;
+  document.getElementById('sc-b-name').textContent=game.teamB.name;
+  document.getElementById('sc-a-pts').textContent=game.teamA.score;
+  document.getElementById('sc-b-pts').textContent=game.teamB.score;
+  const gc='repeat('+game.cats.length+',1fr)';
+  const hdr=document.getElementById('board-header');
+  hdr.style.gridTemplateColumns=gc;
+  hdr.innerHTML=game.cats.map(c=>'<div class="board-cat-cell">'+c+'</div>').join('');
+  const slots=[{diff:'easy',idx:0},{diff:'easy',idx:1},{diff:'medium',idx:0},{diff:'medium',idx:1},{diff:'hard',idx:0},{diff:'hard',idx:1}];
+  const rows=document.getElementById('board-rows');
+  rows.innerHTML=slots.map(s=>{
+    const cells=game.cats.map(cat=>{
+      const key=cat+'-'+s.diff+'-'+s.idx;
+      const used=game.used[key];
+      return '<div class="board-cell '+(used?'used':'')+'" '+(used?'':' onclick="openQ(\''+cat+'\',\''+s.diff+'\','+s.idx+')"')+'><div class="cell-pts '+s.diff+'">'+POINTS[s.diff]+'</div><div class="cell-lbl '+s.diff+'">'+DIFF_AR[s.diff]+'</div></div>';
+    }).join('');
+    return '<div class="board-row" style="grid-template-columns:'+gc+'">'+cells+'</div>';
+  }).join('');
+}
+
+function openQ(cat,diff,idx){
+  const pool=allQuestions.filter(q=>q.category===cat&&q.difficulty===diff);
+  const key=cat+'-'+diff+'-'+idx;
+  if(game.used[key]||!pool[idx]){showToast('لا يوجد سؤال');return;}
+  currentQ={cat,diff,key,q:pool[idx]};
+  document.getElementById('tb-banner').style.display='none';
+  document.getElementById('modal-cat').textContent=cat;
+  document.getElementById('modal-pts').textContent=POINTS[diff]+' نقطة';
+  document.getElementById('modal-q').textContent=pool[idx].question;
+  document.getElementById('ans-txt').textContent=pool[idx].answer;
+  document.getElementById('ans-box').classList.remove('show');
+  document.getElementById('who-sec').classList.remove('show');
+  document.getElementById('btn-reveal').style.display='block';
+  document.getElementById('btn-ta').textContent=game.teamA.name;
+  document.getElementById('btn-tb').textContent=game.teamB.name;
+  document.getElementById('modal').classList.add('open');
+}
+
+function revealAnswer(){
+  document.getElementById('ans-box').classList.add('show');
+  document.getElementById('who-sec').classList.add('show');
+  document.getElementById('btn-reveal').style.display='none';
+}
+
+function assignPoints(team){
+  if(game.isTiebreaker){
+    if(team==='a')game.teamA.score+=1000;
+    if(team==='b')game.teamB.score+=1000;
+    document.getElementById('modal').classList.remove('open');
+    if(team===null||game.teamA.score===game.teamB.score)startTiebreaker();
+    else showResult();
+    return;
+  }
+  if(team==='a'){game.teamA.score+=POINTS[currentQ.diff];showToast('+'+POINTS[currentQ.diff]+' لـ '+game.teamA.name+' 🎉');}
+  if(team==='b'){game.teamB.score+=POINTS[currentQ.diff];showToast('+'+POINTS[currentQ.diff]+' لـ '+game.teamB.name+' 🎉');}
+  game.used[currentQ.key]=true;
+  document.getElementById('modal').classList.remove('open');
+  const allKeys=game.cats.flatMap(c=>['easy','medium','hard'].flatMap(d=>[c+'-'+d+'-0',c+'-'+d+'-1']));
+  if(allKeys.every(k=>game.used[k])){game.teamA.score===game.teamB.score?startTiebreaker():showResult();}
+  else buildBoard();
+}
+
+function startTiebreaker(){
+  const pool=allQuestions.filter(q=>q.difficulty==='tiebreaker');
+  if(!pool.length){showResult();return;}
+  const q=pool[Math.floor(Math.random()*pool.length)];
+  currentQ={cat:'تايبريكر',diff:'tiebreaker',key:'tb',q};
+  game.isTiebreaker=true;
+  document.getElementById('tb-banner').style.display='block';
+  document.getElementById('modal-cat').textContent='🔥 تايبريكر';
+  document.getElementById('modal-pts').textContent='1000 نقطة';
+  document.getElementById('modal-q').textContent=q.question;
+  document.getElementById('ans-txt').textContent=q.answer;
+  document.getElementById('ans-box').classList.remove('show');
+  document.getElementById('who-sec').classList.remove('show');
+  document.getElementById('btn-reveal').style.display='block';
+  document.getElementById('btn-ta').textContent=game.teamA.name;
+  document.getElementById('btn-tb').textContent=game.teamB.name;
+  document.getElementById('modal').classList.add('open');
+  buildBoard();
+}
+
+function endGame(){if(confirm('تأكيد إنهاء اللعبة؟'))showResult();}
+
+function showResult(){
+  showScreen('screen-result');
+  const tie=game.teamA.score===game.teamB.score;
+  const winner=game.teamA.score>game.teamB.score?game.teamA:game.teamB;
+  document.getElementById('winner-name').textContent=tie?'تعادل! 🤝':winner.name;
+  document.getElementById('fc-a-name').textContent=game.teamA.name;
+  document.getElementById('fc-a-pts').textContent=game.teamA.score;
+  document.getElementById('fc-b-name').textContent=game.teamB.name;
+  document.getElementById('fc-b-pts').textContent=game.teamB.score;
+  document.getElementById('fc-a').classList.toggle('winner',!tie&&winner===game.teamA);
+  document.getElementById('fc-b').classList.toggle('winner',!tie&&winner===game.teamB);
+}
+
+function newGame(){selectedCats=[];game={};showScreen('screen-setup');loadCategories();}
+</script>
+</body>
+</html>
